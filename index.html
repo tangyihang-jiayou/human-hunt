@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#085bea">
+<title>还有活人吗？｜30 秒 AI 人海挑战</title>
+<meta name="description" content="AI 已经学会戴假发了。30 秒内，你能从机器人里揪出多少个真人？">
+<meta property="og:title" content="还有活人吗？">
+<meta property="og:description" content="限时 30 秒，在 AI 大军里找到真人。连中 5 次，触发下班潮！">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/human-hunt/assets/share.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/game.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/faces.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<svg width="0" height="0" class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="sound" viewBox="0 0 32 32"><path d="M3 11H9L18 4V28L9 21H3Z" fill="currentColor" stroke-width="3" stroke-linejoin="round" stroke="currentColor"/><path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="muted" viewBox="0 0 32 32"><path d="M3 11H9L17 4V28L9 21H3Z" fill="currentColor" stroke-width="3" stroke-linejoin="round" stroke="currentColor"/><path d="M22 12l8 8m0-8l-8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="cup" viewBox="0 0 48 48">
+    <g stroke="#070f24" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ffab00" d="M11 8H2Q2 25 16 25H32Q46 25 46 8H36V14H40Q39 18 33 19H14Q9 18 8 14H13Z"/>
+      <path fill="#ffb503" d="M21 27L19 36H15L13 42H35L33 36H29L27 27Z"/>
+      <path fill="#ffe600" d="M10 4H38Q38 31 24 31T10 4Z"/>
+    </g>
+    <path fill="#fc8d00" d="M34 7H36Q35 29 24 29Q19 29 17 25Q32 28 34 7"/>
+    <path fill="#fffbd4" d="M12.3 6H33L16 8L15 17Q13 16 12.3 6"/>
+    <path fill="#ef7900" d="M24 9L26.2 13.4L31.4 14L27.5 17.7L28.6 23L24 20.6L19.4 23L20.5 17.7L16.6 14L21.8 13.4Z"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 36 40"><path fill="currentColor" d="M4 5Q4 -1 10 2L33 16Q38 20 33 24L10 38Q4 41 4 35Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 32 32"><rect x="5" y="4" width="8" height="24" rx="2.2" fill="currentColor"/><rect x="19" y="4" width="8" height="24" rx="2.2" fill="currentColor"/></symbol>
+  <symbol id="retry" viewBox="0 0 32 32"><path d="M6 15a10.5 10.5 0 1 1 2 8M5 5L5 15 15 15" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="close" viewBox="0 0 32 32"><path d="M6 6L26 26M6 26L26 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="share" viewBox="0 0 32 32"><path d="M16 2V19M8 10L16 2 24 10M4 16V29H28V16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="time" viewBox="0 0 40 44"><g stroke="#0a0f21" stroke-width="3.5" stroke-linejoin="round"><path fill="white" d="M14 2H26V8H14ZM29 11L34 6L39 11L34 16Z"/><circle fill="#ffca00" cx="20" cy="25" r="17"/><circle fill="white" cx="20" cy="25" r="12.5" stroke-width="2.2"/><path d="M20 16V25L25 28" stroke-linecap="round" fill="none"/></g></symbol>
+  <symbol id="zap" viewBox="0 0 32 40"><path fill="currentColor" stroke="#091129" stroke-width="3" stroke-linejoin="round" d="M16 2H30L20 16H28L6 38 12 23H3Z"/></symbol>
+  <symbol id="star" viewBox="0 0 52 58"><path fill="currentColor" d="M26 2L31 21 50 28 31 34 26 56 20 34 2 28 20 21Z" stroke="#090e22" stroke-width="3.7" stroke-linejoin="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 96 116"><path d="M3 4L25 77 39 57 91 113 52 23 38 44Z" stroke="#080f26" stroke-width="6" fill="#ffe800" stroke-linejoin="round"/><path d="M11 18L24 59 23 39Z" fill="white"/></symbol>
+ </defs>
+</svg>
+<main id="stage">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <section id="home" aria-label="首页">
+  <div class="garnish" aria-hidden="true">
+   <svg class="glint g1"><use href="#star"/></svg><svg class="glint g2"><use href="#star"/></svg>
+   <svg class="glint g3"><use href="#star"/></svg><svg class="glint g4"><use href="#star"/></svg>
+   <svg class="glint g5"><use href="#star"/></svg><svg class="glint g6"><use href="#star"/></svg>
+   <svg class="bolt b1"><use href="#bolt"/></svg><svg class="bolt b2"><use href="#bolt"/></svg>
+  </div>
+  <div class="heading">
+   <h1><img draggable="false" id="title" src="assets/logo.webp" alt="还有活人吗？" width="2172" height="724"></h1>
+   <div class="ribbon" id="mission"><b>30 秒</b>，从 AI 大军里找出真人！</div>
+  </div>
+  <div class="hero-box">
+   <img draggable="false" id="hero" src="assets/crowd.webp" alt="" width="1961" height="802">
+  </div>
+  <canvas id="foreground" aria-hidden="true"></canvas>
+  <div class="best"><svg><use href="#cup"/></svg>最高纪录 <strong id="best">0</strong></div>
+  <div class="launch">
+   <button class="big" id="start"><svg><use href="#play"/></svg><span>开始找人</span></button>
+  </div>
+ </section>
+ <section id="playfield" aria-label="30 秒挑战" hidden>
+  <div class="hud">
+   <div class="rescued"><img src="assets/icon.png" alt="已救"><strong id="score">0</strong><span>人</span></div>
+   <div class="clock"><svg><use href="#time"/></svg><strong id="timer">30.0</strong></div>
+  </div>
+  <div class="meter"><div id="timebar"></div></div>
+  <canvas id="field" aria-label="点中人脸，避开机器人"></canvas>
+  <div class="foot">
+   <div class="charge">
+    <div class="bolts" aria-hidden="true"><svg><use href="#zap"/></svg><svg><use href="#zap"/></svg><svg><use href="#zap"/></svg><svg><use href="#zap"/></svg><svg><use href="#zap"/></svg></div>
+    <span id="chain">连中 5 次触发下班潮</span>
+   </div>
+   <div id="remark" aria-live="polite">点真人！点错 AI 扣 2 秒</div>
+  </div>
+ </section>
+ <div class="tools">
+  <button id="volume" class="round" aria-label="关闭声音"><svg><use href="#sound"/></svg></button>
+  <button id="help" class="round" aria-label="玩法说明">?</button>
+  <button id="hold" class="round" aria-label="暂停游戏" hidden><svg><use href="#pause"/></svg></button>
+ </div>
+ <section id="finish" aria-label="挑战结果" hidden>
+   <div class="results card">
+    <span id="award" class="tag">人类鉴定报告</span>
+    <div class="outcome">本局救出 <strong id="total">0</strong> 人</div>
+    <div class="rank-line"><svg><use href="#star"/></svg><h2 id="rank"></h2><svg><use href="#star"/></svg></div>
+    <p id="joke"></p>
+    <div class="stats">
+     <div><strong id="combo">0</strong>最高连击</div><div><strong id="missed">0</strong>误点 AI</div><div><strong id="record">0</strong>个人最佳</div>
+    </div>
+    <div class="action-row">
+     <button class="big small white" id="poster"><svg><use href="#share"/></svg>晒战绩</button>
+     <button class="big small" id="again"><svg><use href="#retry"/></svg>再来一局</button>
+    </div>
+    <button class="link" id="back">返回首页</button>
+   </div>
+ </section>
+ <dialog id="rules" class="card">
+  <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <h2>怎么找人？</h2>
+  <div class="guide">
+   <div><canvas width="240" height="240"></canvas><span>点真人</span></div>
+   <div><canvas width="240" height="240"></canvas><span>假发 AI</span></div>
+   <div><canvas width="240" height="240"></canvas><span>换脸 AI</span></div>
+  </div>
+  <p>30 秒找真人，眼睛发光的都是 AI。<br>点错一次扣 2 秒，连击清零。</p>
+  <p><b>连中 5 次，触发「下班潮」</b><br>接下来 3 秒全是真人，尽管狂点！</p>
+  <button id="understood" class="big small"><svg><use href="#play"/></svg>开始找人</button>
+ </dialog>
+ <dialog id="break" class="card">
+  <h2>人类休息中</h2>
+  <p>AI 也暂停了，慢慢来。</p>
+  <button id="resume" class="big small"><svg><use href="#play"/></svg>继续游戏</button>
+  <button id="exit" class="link">退出本局</button>
+ </dialog>
+ <dialog id="souvenir">
+  <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <img id="print" alt="挑战战绩海报，长按可以保存">
+  <div class="tip">长按海报可保存</div>
+  <div class="action-row">
+   <button class="big small white" id="invite">复制挑战链接</button>
+   <a class="big small" id="save" download="还有活人吗.png">保存海报</a>
+  </div>
+ </dialog>
+ <div id="toast" role="status"></div>
+</main>
+<img id="faces" hidden alt="" src="assets/faces.webp">
+<script src="src/audio.js"></script>
+<script src="src/poster.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
